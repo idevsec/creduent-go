@@ -127,7 +127,11 @@ func EvaluatePolicy(policy AgentPolicyObject, ctx PolicyContext) PolicyDecision 
 			ReasonCode: "POLICY_DELEGATION_REQUIRED",
 		}
 	}
-	if trustRank(ctx.TrustLevel) < trustRank(policy.MinTrustLevel) {
+	minRank := trustRank(policy.MinTrustLevel)
+	if minRank < 0 {
+		minRank = 99
+	}
+	if trustRank(ctx.TrustLevel) < minRank {
 		return PolicyDecision{
 			Decision:   DecisionDeny,
 			Reason:     fmt.Sprintf("Trust level %q below required %q.", ctx.TrustLevel, policy.MinTrustLevel),

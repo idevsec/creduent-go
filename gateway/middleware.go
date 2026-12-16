@@ -115,10 +115,12 @@ func Middleware(cfg Config) func(http.Handler) http.Handler {
 			}
 
 			trustLevel := "unverified"
-			if lvl, ok := cfg.TrustLevels[agentID]; ok {
-				trustLevel = lvl
-			} else if httpSigValid {
-				trustLevel = "verified"
+			if httpSigValid || delegationValid {
+				if lvl, ok := cfg.TrustLevels[agentID]; ok {
+					trustLevel = lvl
+				} else if httpSigValid {
+					trustLevel = "verified"
+				}
 			}
 
 			if cfg.RateLimiter != nil {

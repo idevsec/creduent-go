@@ -304,8 +304,13 @@ func VerifyHTTPRequest(method, rawURL string, headers map[string]string, opts Ve
 	}
 
 	nonceKey := keyid + "|" + nonce
-	if opts.SeenNonces != nil && nonce != "" && opts.SeenNonces[nonceKey] {
-		return HTTPSignatureResult{Valid: false, KeyID: keyid, CoveredComponents: comps, Created: createdTS, Expires: expiresTS, Nonce: nonce, Tag: tag, Error: "Replayed HTTP signature nonce detected.", ErrorCode: "HTTP_SIG_REPLAY"}
+	if opts.SeenNonces != nil {
+		if nonce == "" {
+			return HTTPSignatureResult{Valid: false, KeyID: keyid, CoveredComponents: comps, Created: createdTS, Expires: expiresTS, Tag: tag, Error: "Nonce parameter is required when anti-replay is enabled.", ErrorCode: "HTTP_SIG_REPLAY"}
+		}
+		if opts.SeenNonces[nonceKey] {
+			return HTTPSignatureResult{Valid: false, KeyID: keyid, CoveredComponents: comps, Created: createdTS, Expires: expiresTS, Nonce: nonce, Tag: tag, Error: "Replayed HTTP signature nonce detected.", ErrorCode: "HTTP_SIG_REPLAY"}
+		}
 	}
 
 	hasDigestComp := false
