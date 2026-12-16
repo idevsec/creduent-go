@@ -214,7 +214,7 @@ func SignDocument(doc map[string]any, privateKey string) (map[string]any, error)
 	}
 	sig := ed25519.Sign(priv, []byte(canon))
 	signed := cloneMap(unsigned)
-	signed["signature"] = "ed25519:" + base64.StdEncoding.EncodeToString(sig)
+	signed["signature"] = base64.StdEncoding.EncodeToString(sig)
 	return signed, nil
 }
 
@@ -238,13 +238,12 @@ func VerifySignature(doc map[string]any, signature string, publicKey string) (bo
 	return ed25519.Verify(pub, []byte(canon), sigBytes), nil
 }
 
-// ComputeNextKeyHash computes "sha256:<hex>" over the raw 32-byte Ed25519 public key.
+// ComputeNextKeyHash computes "sha256:<hex>" over the validated publicKey string (matching Python/JS/Rust SDKs).
 func ComputeNextKeyHash(publicKey string) (string, error) {
-	pub, err := ParsePublicKey(publicKey)
-	if err != nil {
+	if _, err := ParsePublicKey(publicKey); err != nil {
 		return "", err
 	}
-	sum := sha256.Sum256(pub)
+	sum := sha256.Sum256([]byte(publicKey))
 	return "sha256:" + hex.EncodeToString(sum[:]), nil
 }
 
