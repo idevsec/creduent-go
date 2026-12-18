@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/idevsec/creduent-go"
+	"github.com/idevsec/creduent-go/v2"
 )
 
 // Config configures the Zero-Trust net/http Gateway middleware.

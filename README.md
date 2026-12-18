@@ -16,7 +16,7 @@ The official pure-stdlib Go SDK for the [Creduent Open Protocol](https://github.
 ## Quick Start
 
 ```bash
-go get github.com/idevsec/creduent-go
+go get github.com/idevsec/creduent-go/v2@v2.9.0
 ```
 
 ```go
@@ -24,7 +24,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/idevsec/creduent-go"
+	"github.com/idevsec/creduent-go/v2"
 )
 
 func main() {

@@ -3,7 +3,7 @@ package creduent_test
 import (
 	"testing"
 
-	"github.com/idevsec/creduent-go"
+	"github.com/idevsec/creduent-go/v2"
 )
 
 func TestCryptoVerifyAndHardening(t *testing.T) {

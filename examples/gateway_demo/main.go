@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/idevsec/creduent-go"
-	"github.com/idevsec/creduent-go/gateway"
+	"github.com/idevsec/creduent-go/v2"
+	"github.com/idevsec/creduent-go/v2/gateway"
 )
 
 func main() {
